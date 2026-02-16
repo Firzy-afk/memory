@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Untuk Ayah ❤️</title>
+
+<style>
+body{
+    margin:0;
+    font-family:'Segoe UI', sans-serif;
+    background:black;
+    color:white;
+    overflow-x:hidden;
+}
+
+/* ===== WELCOME ===== */
+#welcome{
+    position:fixed;
+    width:100%;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:black;
+    z-index:10;
+}
+
+#welcome h1{
+    font-size:50px;
+    color:white;
+    animation:glow 1.5s ease-in-out infinite alternate;
+}
+
+@keyframes glow{
+    from{ text-shadow:0 0 10px white, 0 0 20px white; }
+    to{ text-shadow:0 0 25px white, 0 0 40px white; }
+}
+
+/* ===== VIDEO ===== */
+#intro{
+    position:relative;
+    display:none;
+}
+
+video{
+    width:100%;
+    height:100vh;
+    object-fit:cover;
+}
+
+/* ===== TOMBOL ===== */
+#openBtn{
+    position:absolute;
+    bottom:40px;
+    left:50%;
+    transform:translateX(-50%);
+    padding:16px 35px;
+    font-size:18px;
+    border:none;
+    border-radius:30px;
+    background:white;
+    color:black;
+    cursor:pointer;
+    transition:0.3s;
+    box-shadow:0 0 15px rgba(255,255,255,0.6);
+}
+
+#openBtn:hover{
+    background:#ddd;
+    transform:translateX(-50%) scale(1.05);
+    box-shadow:0 0 25px rgba(255,255,255,1);
+}
+
+/* ===== GALERI ===== */
+#gallery{
+    display:none;
+    padding:30px;
+    text-align:center;
+    background:#111;
+}
+
+.photos{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:20px;
+}
+
+.photos img{
+    width:300px;
+    max-width:90%;
+    border-radius:15px;
+    box-shadow:0 10px 30px rgba(255,255,255,0.2);
+    transition:0.3s;
+}
+
+.photos img:hover{
+    transform:scale(1.05);
+}
+</style>
+</head>
+
+<body>
+
+<!-- Musik -->
+<audio id="bgMusic" loop>
+    <source src="music.mp3" type="audio/mp3">
+</audio>
+
+<!-- WELCOME -->
+<div id="welcome">
+    <h1>WELCOME</h1>
+</div>
+
+<!-- VIDEO -->
+<div id="intro">
+    <video autoplay muted>
+        <source src="video.mp4" type="video/mp4">
+    </video>
+
+    <button id="openBtn">Buka Kenangan</button>
+</div>
+
+<!-- GALERI -->
+<div id="gallery">
+    <h2>Untuk Ayah Tercinta ❤️</h2>
+
+    <div class="photos">
+
+        <!-- JPEG -->
+        <img src="foto1.jpeg">
+        <img src="foto2.jpeg">
+        <img src="foto3.jpeg">
+        <img src="foto4.jpeg">
+        <img src="foto5.jpeg">
+
+        <!-- JPG -->
+        <img src="foto6.jpg">
+        <img src="foto7.jpg">
+        <img src="foto8.jpg">
+        <img src="foto9.jpg">
+        <img src="foto10.jpg">
+
+    </div>
+</div>
+
+<script>
+const welcome = document.getElementById("welcome");
+const intro = document.getElementById("intro");
+const gallery = document.getElementById("gallery");
+const btn = document.getElementById("openBtn");
+const music = document.getElementById("bgMusic");
+
+setTimeout(()=>{
+    welcome.style.display="none";
+    intro.style.display="block";
+},3000);
+
+btn.onclick = function(){
+    music.play();
+    intro.style.display="none";
+    gallery.style.display="block";
+}
+</script>
+
+</body>
+</html>
+
